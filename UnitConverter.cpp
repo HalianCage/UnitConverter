@@ -2,7 +2,19 @@
 #include <string>
 #include <sstream>
 #include <unordered_map>
+#include <cctype>
+#include <algorithm>
 //#include <typeinfo>
+
+//function to convert any string to lower case
+static std::string toLowerCase(std::string s) {
+
+	std::transform(s.begin(), s.end(), s.begin(),
+		[](unsigned char c) { return std::tolower(c);}
+	);
+
+	return s;
+}
 
 int main() {
 
@@ -17,7 +29,7 @@ int main() {
 	std::cout << "This is a simple Command Line Tool to help you convert lengths between any of the supported units below:\n";
 	std::cout << "1. Inch\n2. Millimeter\n";
 	std::cout << "Enter your required conversion below in this format - \"5 mm to inch\"\n";
-	std::cout << "Enter 0 to terminate.\n";
+	std::cout << "Enter exit or quit to terminate.\n";
 
 	//While loop to implement user-terminated control flow
 	std::string input_val = "";
@@ -25,8 +37,11 @@ int main() {
 
 		//String input
 		std::cout << "\nEnter Conversion: ";
-		if (!std::getline(std::cin, input_val) || input_val == "0") break; //In this if statement, the first condition is a safety net to prevent undocumented inputs from breaking the code; the second condition checks for user termination
+		if (!std::getline(std::cin, input_val)) break; //In this if statement, the condition is a safety net from undocumented input values breaking the code
 
+		//Converting complete input to lower case for sanitation
+		input_val = toLowerCase(input_val);
+		if (input_val == "quit" || input_val == "exit") break; //Case-insensitive loop termination condition
 
 		//String parsing
 		double value = 0.0;
