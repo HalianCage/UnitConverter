@@ -25,24 +25,18 @@ int main() {
 
 		//String input
 		std::cout << "\nEnter Conversion: ";
-		std::getline(std::cin, input_val);
+		if (!std::getline(std::cin, input_val) || input_val == "0") break; //In this if statement, the first condition is a safety net to prevent undocumented inputs from breaking the code; the second condition checks for user termination
 
-
-		//exit condition if statement
-		if (input_val == "0") {
-			std::cout << "Bye!";
-			return 0;
-		}
 
 		//String parsing
-		double value;
+		double value = 0.0;
 		std::string from_unit, to_word, to_unit;
 
 		std::istringstream iss(input_val);
 		iss >> value >> from_unit >> to_word >> to_unit;
 
 		//Value conversion
-		double output_value;
+		double output_value = 0.0;
 		if (conversion_map.contains(from_unit) && conversion_map.contains(to_unit)) {
 
 			output_value = (conversion_map[from_unit] * value) / conversion_map[to_unit];
@@ -53,7 +47,7 @@ int main() {
 			continue;
 		}
 
-		std::cout << "Converted Value: " << output_value << to_unit << "\n";
+		std::cout << "Converted Value: " << output_value << " " << to_unit << "\n";
 
 	}
 

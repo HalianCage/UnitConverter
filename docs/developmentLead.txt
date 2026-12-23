@@ -4,5 +4,5 @@
 		2.1.1. String line input - DONE
 		2.1.2. String Parsing - DONE
 	2.2. Write inch to m, m to inch, mm to m, and m to mm functions. - Cancelled; via m conversion solves for it.
-	2.3. Write the control flow, and check if user terminated flow can be implemented now.
+	2.3. Write the control flow, and check if user terminated flow can be implemented now. - DONE
 3. Implement toLowerCase function for input string for sanitation.
