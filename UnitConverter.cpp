@@ -1,20 +1,56 @@
-// UnitConverter.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
 #include <iostream>
+#include <string>
+#include <sstream>
+#include <unordered_map>
+#include <typeinfo>
 
-int main()
-{
-    std::cout << "Hello World!\n";
+static double mm_to_m(double mm_value) {
+
+	return mm_value / 1000.0;
+
 }
 
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
+int main() {
 
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
+	// unordered map for all units to meter conversion
+	std::unordered_map<std::string, double> conversion_map{
+		{"inch", 0.0254},
+		{"mm", 0.001},
+	};
+
+	std::cout << "Welcome to Unit Converter!\n";
+
+
+	std::string input_val = "";
+
+	std::cout << "Enter the required conversion in the format \"5 mm to inch\" : ";
+	// 1. String input
+	std::getline(std::cin, input_val);
+
+
+	// 2.String parsing
+	double value;
+	std::string from_unit, to_word, to_unit;
+
+	std::istringstream iss(input_val);
+	iss >> value >> from_unit >> to_word >> to_unit;
+
+
+	double output_value = 0;
+	// 3. from unit to meter conversion
+	if (conversion_map.contains(from_unit) && conversion_map.contains(to_unit)) {
+
+		output_value = (conversion_map[from_unit] * value) / conversion_map[to_unit];
+
+	}
+	else {
+		std::cout << "Unsupported Unit!";
+		return 0;
+	}
+
+	std::cout << "Output Value : " << output_value;
+
+	std::cout << "\nBye!";
+
+	return 0;
+}
